@@ -1,8 +1,33 @@
-# Online Course Platform API
+# Luma | Online Course Platform
 
 Source repository: [online-course-platform](https://github.com/AbdulRahmanAlnabolsy7/online-course-platform). The repository is public and contains the backend, frontend, tests and documentation.
 
 A university/ITI online learning platform with a React frontend and an Express/MongoDB REST API. Instructors manage courses and ordered lessons; students enroll, discuss lessons, rate courses, and track completion. The backend uses CommonJS JavaScript; the frontend uses JavaScript ES modules.
+
+## Try it locally
+
+Requires Node.js 20+. The first launch downloads a MongoDB binary. No existing database or account is needed; the demo uses a separate temporary database and a loopback-only API.
+
+**Terminal 1 · API and demo data**
+
+```bash
+npm ci
+npm run dev:demo
+```
+
+**Terminal 2 · React UI**
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open [Luma](http://localhost:5173), sign in as `student@example.com` with `DemoPass123!` (local demo only), and enroll in **Node.js Fundamentals**. Complete a lesson and refresh to confirm that your progress is saved. To explore the instructor dashboard, use `instructor@example.com` with the same local demo password.
+
+Run `npm run dev:demo -- --empty` to start without the sample accounts and course. Run the normal app, not the demo launcher, for persistent development or deployment.
+
+![Luma learner view showing lesson completion saved at 100 percent in an isolated demo](docs/luma-learner-demo.png)
 
 ## Features and stack
 
@@ -76,7 +101,7 @@ npm start
 npm run seed
 ```
 
-For a quick demo without an installed MongoDB server, configure `.env` and run `npm run dev:demo`. This downloads/starts a temporary MongoDB using a development dependency and runs the actual API. Demo data is temporary and disappears on shutdown; use normal `npm run dev` with your own MongoDB for persistent work.
+The local demo launcher does not require a backend `.env`. It creates a temporary database and adds sample data by default. Demo data is temporary and disappears on shutdown; use normal `npm run dev` with your own MongoDB for persistent work.
 
 Demo accounts use `instructor@example.com` and `student@example.com`, password `DemoPass123!`. Use them only for local exploration. The seed is repeatable and does not delete existing data.
 
